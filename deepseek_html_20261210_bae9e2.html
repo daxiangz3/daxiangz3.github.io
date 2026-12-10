@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坚持梦想的象 - 个人主页</title>
+    <!-- 仅保留 Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* === 基础重置与变量 === */
+        :root {
+            --primary: #c0eaf1;
+            --secondary: #d0c7e0;
+            --dark: #333333;
+            --light: #f8f9fa;
+            --text-gray: #4b5563;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        a { text-decoration: none; color: inherit; }
+        
+        /* === 导航栏 === */
+        nav {
+            background-color: rgba(192, 234, 241, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .nav-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-brand { font-size: 20px; font-weight: bold; }
+        .nav-links { display: none; gap: 8px; }
+        .nav-link {
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+        .nav-link:hover { background-color: rgba(192, 234, 241, 0.5); }
+        .menu-btn {
+            background: none; border: none; font-size: 24px; color: var(--dark); cursor: pointer; display: block;
+        }
+        
+        /* 移动端下拉菜单 */
+        .mobile-menu {
+            display: none; background-color: rgba(192, 234, 241, 0.95); width: 100%; padding: 8px 16px; flex-direction: column; gap: 8px;
+        }
+        .mobile-menu.active { display: flex; }
+        .mobile-menu a { padding: 8px 16px; border-radius: 6px; }
+        .mobile-menu a:hover { background-color: rgba(192, 234, 241, 0.5); }
+
+        @media (min-width: 768px) {
+            .nav-links { display: flex; }
+            .menu-btn { display: none; }
+            .mobile-menu { display: none !important; }
+        }
+
+        /* === 主内容区 === */
+        main { flex-grow: 1; }
+        .container { max-width: 1024px; margin: 0 auto; padding: 0 16px; }
+
+        /* 简介区域 */
+        .intro-section { padding: 64px 0; background: linear-gradient(to bottom, rgba(192,234,241,0.3), rgba(208,199,224,0.3)); }
+        .profile-card {
+            max-width: 896px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        .profile-avatar-area {
+            background-color: rgba(208,199,224,0.5); padding: 32px; display: flex; justify-content: center; align-items: center;
+        }
+        .avatar-wrapper {
+            width: 192px; height: 192px; border-radius: 50%; overflow: hidden; border: 4px solid #fff; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        .avatar-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-info-area { padding: 32px; }
+        .profile-info-area h1 { font-size: 30px; font-weight: bold; margin-bottom: 8px; }
+        .profile-info-area .subtitle { font-size: 18px; color: var(--text-gray); margin-bottom: 24px; }
+        .contact-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+        .contact-item { display: flex; align-items: center; gap: 8px; transition: color 0.3s; }
+        .contact-item:hover { color: #2563eb; }
+        .contact-item i { width: 20px; text-align: center; }
+        .contact-title { font-weight: 600; font-size: 18px; margin-bottom: 8px; }
+
+        @media (min-width: 768px) {
+            .profile-card { flex-direction: row; }
+            .profile-avatar-area { width: 33.333%; }
+            .profile-info-area { width: 66.667%; }
+        }
+
+        /* 自我介绍区域 */
+        .about-section { padding: 64px 0; background: linear-gradient(to right, rgba(192,234,241,0.5), rgba(208,199,224,0.5)); }
+        .about-content {
+            max-width: 896px; margin: 0 auto; background: rgba(255,255,255,0.8); border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); padding: 32px; backdrop-filter: blur(4px);
+        }
+        .about-content h3 { font-size: 24px; font-weight: bold; margin-bottom: 16px; }
+        .about-content p { color: var(--text-gray); line-height: 1.8; margin-bottom: 12px; }
+
+        /* 项目展示区域 */
+        .projects-section { padding: 64px 0; }
+        .section-title { font-size: 30px; font-weight: bold; text-align: center; margin-bottom: 48px; }
+        .project-card {
+            max-width: 896px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border: 1px solid rgba(208,199,224,0.2); padding: 24px;
+            transition: all 0.3s;
+        }
+        .project-card:hover { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); transform: translateY(-4px); }
+        .project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .project-header h3 { font-size: 20px; font-weight: 600; }
+        .project-header i { font-size: 20px; color: #6b7280; transition: color 0.3s; }
+        .project-header i:hover { color: var(--dark); }
+        .project-desc { color: var(--text-gray); margin-bottom: 24px; }
+        .btn-view {
+            display: inline-block; background-color: var(--primary); color: var(--dark); font-weight: 500; padding: 8px 16px; border-radius: 6px; transition: background-color 0.3s;
+        }
+        .btn-view:hover { background-color: #a5dbe5; }
+
+        /* 页尾 */
+        footer { background-color: rgba(208,199,224,0.8); padding: 32px 0; text-align: center; }
+        footer p { margin-bottom: 16px; }
+        .footer-icons { display: flex; justify-content: center; gap: 16px; font-size: 20px; }
+        .footer-icons a:hover { color: #4b5563; }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">坚持梦想的象</a>
+            <div class="nav-links">
+                <a href="#intro" class="nav-link">简介</a>
+                <a href="#about-my" class="nav-link">自我介绍</a>
+                <a href="#projects" class="nav-link">项目</a>
+                <a href="#footer" class="nav-link">关于</a>
+            </div>
+            <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#intro">简介</a>
+            <a href="#about-my">自我介绍</a>
+            <a href="#projects">项目</a>
+            <a href="#footer">关于</a>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main>
+        <!-- 简介区域 -->
+        <section id="intro" class="intro-section">
+            <div class="container">
+                <div class="profile-card">
+                    <!-- 头像 -->
+                    <div class="profile-avatar-area">
+                        <div class="avatar-wrapper">
+                            <img src="http://q.qlogo.cn/headimg_dl?dst_uin=2454014738&spec=640&img_type=jpg" alt="头像">
+                        </div>
+                    </div>
+                    <!-- 个人信息 -->
+                    <div class="profile-info-area">
+                        <h1>坚持梦想的象</h1>
+                        <p class="subtitle">daxiangz3</p>
+                        <p style="color: var(--text-gray); margin-bottom: 24px;">这里是我的个人主页，欢迎你！</p>
+                        
+                        <div class="contact-title">联系方式</div>
+                        <div class="contact-list">
+                            <a href="https://x.com/daxiangz3/" target="_blank" class="contact-item">
+                                <i class="fab fa-x-twitter"></i><span>X (Twitter)</span>
+                            </a>
+                            <a href="https://space.bilibili.com/1848005406/" target="_blank" class="contact-item">
+                                <i class="fab fa-bilibili"></i><span>Bilibili</span>
+                            </a>
+                            <a href="mailto:daxiangz3@qq.com" class="contact-item">
+                                <i class="fas fa-envelope"></i><span>daxiangz3@qq.com</span>
+                            </a>
+                            <a href="https://github.com/daxiangz3/" target="_blank" class="contact-item">
+                                <i class="fab fa-github"></i><span>Github</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 自我介绍区域 -->
+        <section id="about-my" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <h3>自我介绍</h3>
+                    <p>我是一名高中牲，自学过一捏捏Python，目前在学做Unity小游戏，估计得要等3年才会出来。</p>
+                    <p>我会开源一些我自己做的好用的小工具，帮助各位的日常生活。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目展示区域 -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <h2 class="section-title">我的项目</h2>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>长生服(网页)</h3>
+                        <a href="https://github.com/daxiangz3/jianzhu-huanly" target="_blank">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                    <p class="project-desc">这是一个服务器的网页，部署在 Github Pages 。</p>
+                    <a href="https://github.com/daxiangz3/jianzhu-huanly" target="_blank" class="btn-view">
+                        查看项目 <i class="fas fa-external-link-alt ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页尾 -->
+    <footer id="footer">
+        <div class="container">
+            <p>瞅啥呢，想找我啊</p>
+            <p>那看看下面吧↓</p>
+            <div class="footer-icons">
+                <a href="https://x.com/daxiangz3/" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://space.bilibili.com/1848005406/" target="_blank"><i class="fab fa-bilibili"></i></a>
+                <a href="https://github.com/daxiangz3/" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', function () {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    mobileMenu.classList.remove('active'); // 关闭菜单
+                }
+            });
+        });
+
+        // 滚动时导航栏样式变化
+        window.addEventListener('scroll', function () {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 4px 6px -1px rgba(0,0,0,0.1)';
+                nav.style.backgroundColor = 'rgba(192, 234, 241, 0.95)';
+            } else {
+                nav.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05)';
+                nav.style.backgroundColor = 'rgba(192, 234, 241, 0.85)';
+            }
+        });
+    </script>
+</body>
+</html>
